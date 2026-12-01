@@ -21,6 +21,9 @@ if ( $http->hasPostVariable( "ActionAddToWishList" ) )
         $optionList = $http->postVariable( 'eZOption' );
     else
         $optionList = array();
+    // A posted value that is not a list holds no options.
+    if ( !is_array( $optionList ) )
+        $optionList = array();
 
     //$price = 0.0;
     //$isVATIncluded = true;
@@ -68,6 +71,12 @@ if ( $http->hasPostVariable( "ActionAddToWishList" ) )
                 $theSame = true;
                 foreach ( $options as $option )
                 {
+                    /* An attribute without a posted option is another selection, not the same item: */
+                    if ( !array_key_exists( $option['object_attribute_id'], $optionList ) )
+                    {
+                        $theSame = false;
+                        break;
+                    }
                     /* If any option differs, go away: */
                     if ( ( is_array( $optionList[$option['object_attribute_id']] ) &&
                            !in_array( $option['option_item_id'], $optionList[$option['object_attribute_id']] ) )
@@ -173,9 +182,15 @@ if ( $http->hasPostVariable( "RemoveProductItemButton" ) )
 
     $db = eZDB::instance();
     $db->begin();
+    // Only well-formed positive ids are taken; anything else posted is ignored.
+    if ( !is_array( $itemList ) )
+        $itemList = array();
     foreach ( $itemList as $item )
     {
-        $wishList->removeItem( $item );
+        if ( ( is_int( $item ) || ( is_string( $item ) && ctype_digit( $item ) ) ) && (int)$item > 0 )
+        {
+            $wishList->removeItem( (int)$item );
+        }
     }
     $db->commit();
     $module->redirectTo( $module->functionURI( "wishlist" ) . "/" );
