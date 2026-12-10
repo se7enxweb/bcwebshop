@@ -2,7 +2,7 @@
 <extension name="bcwebshop">
     <metadata>
         <name>bcwebshop</name>
-        <version>0.8.4</version>
+        <version>0.8.5</version>
         <status>approved</status>
         <copyright>Copyright (C) brookinsconsulting; Copyright (C) 2026 7x</copyright>
         <license>as stated by the original authors</license>
