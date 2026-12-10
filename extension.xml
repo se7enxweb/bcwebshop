@@ -2,7 +2,8 @@
 <extension name="bcwebshop">
     <metadata>
         <name>bcwebshop</name>
-        <version>0.8.5</version>
+        <version>0.8.6</version>
+        <description>Deprecated in Exponential 6.0.15: the kernel&apos;s shop includes what this extension added (shop.ini [BasketSettings] BasketViewName=cart, the bcusauser shop account handler, the address form and wish list fixes). This is the final release, for Exponential 6.0.14 and earlier.</description>
         <status>approved</status>
         <copyright>Copyright (C) brookinsconsulting; Copyright (C) 2026 7x</copyright>
         <license>as stated by the original authors</license>

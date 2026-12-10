@@ -1,10 +1,11 @@
 {
     "name": "se7enxweb/bcwebshop",
-    "description": "eZ Publish Legacy extension which provides a simple solution for extending thet default eZ Publish Web Shop within an well developed extension. Great for smart developers!",
+    "description": "Deprecated in Exponential 6.0.15: the kernel's shop includes what this extension added (basket view name, US account handler bcusauser, address form and wish list fixes). Final release, for Exponential 6.0.14 and earlier: a US-customized web shop module.",
     "type": "exponential-extension",
     "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "shop", "webshop", "store", "extension", "usa", "north-america" ],
     "homepage": "https://github.com/se7enxweb/bcwebshop",
     "license": "GPL-2.0-or-later",
+    "abandoned": "se7enxweb/exponential",
     "authors": [
         {
             "name" : "7x",
