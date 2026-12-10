@@ -12,7 +12,7 @@ class bcwebshopInfo
     function info()
     {
         return array(
-            'Name' => "<a href='https://github.com/bcwebshop'>BC Web Shop</a>",
+            'Name' => "<a href='https://github.com/se7enxweb/bcwebshop'>BC Web Shop</a>",
             'Version' => "0.8.6",
             'Official status' => "Approved",
             'Description' => "Deprecated in Exponential 6.0.15: the kernel's shop includes what this extension added (shop.ini [BasketSettings] BasketViewName=cart, the bcusauser shop account handler, the address form and wish list fixes). This is the final release, for Exponential 6.0.14 and earlier.",
